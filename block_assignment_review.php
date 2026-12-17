@@ -163,13 +163,13 @@ class block_assignment_review extends block_base {
             'moodle'
         );
         $args = new stdClass;
-        $args->context   = $this->page->context;
-        $args->course    = $COURSE;
-        $args->area      = 'block_assignment_review_comments';
-        $args->itemid    = 0;
+        $args->context = $this->page->context;
+        $args->course = $COURSE;
+        $args->area = 'block_assignment_review_comments';
+        $args->itemid = 0;
         $args->component = 'block_assignment_review';
-        $args->linktext  = get_string('showcomments');
-        $args->notoggle  = true;
+        $args->linktext = get_string('showcomments');
+        $args->notoggle = true;
         $args->autostart = true;
         $args->displaycancel = false;
         $comment = new assignment_review_comment($args);

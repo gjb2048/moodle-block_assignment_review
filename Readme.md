@@ -10,7 +10,7 @@ how to markstudents.
 The solutions
 -------------
 In order for the reviewers to post "global" comment about assignment, a new Moodle block will display threaded comments
-per assignment on assignment pages.  The plugin should  also allow the insertion of key markers or text that can be picked
+per assignment on assignment pages.  The plugin should also allow the insertion of key markers or text that can be picked
 up in database queries, for example using the Configurable Reports plugin. These markers can be into the comments or in
 additional field till the solution is simple to set up with the configurable report plugin.
 
@@ -73,6 +73,7 @@ This version works with:
  - Moodle 4.3 version 2023100900.00 (Build: 20231009) and above within the 4.3 branch.
  - Moodle 4.4 version 2024042200.00 (Build: 20240422) and above within the 4.4 branch.
  - Moodle 4.5 version 2024100700.00 (Build: 20241007) and above within the 4.5 branch.
+ - Moodle 5.3 version 2026100500.00 (Build: 20261005) and above within the 5.3 branch.
 
 Installing Moodle links
 -----------------------
@@ -82,6 +83,7 @@ Please ensure that your hardware and software complies with 'Requirements' in 'I
  - [Moodle 4.3](https://docs.moodle.org/403/en/Installing_Moodle)
  - [Moodle 4.4](https://docs.moodle.org/404/en/Installing_Moodle)
  - [Moodle 4.5](https://docs.moodle.org/405/en/Installing_Moodle)
+ - [Moodle 5.3](https://docs.moodle.org/503/en/Installing_Moodle)
 
 License
 =======

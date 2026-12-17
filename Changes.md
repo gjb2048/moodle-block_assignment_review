@@ -1,6 +1,10 @@
 Version Information
 ===================
 
+Version 503.1.0
+----------------------------
+1. Tested on Moodle 5.3.
+
 Version 401.1.1
 ----------------------------
 1. Add missing 'assignment_review:myaddinstance' string.

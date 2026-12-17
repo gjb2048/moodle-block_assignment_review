@@ -31,8 +31,6 @@ window.onload = function() {
         function() {
             var text = $('.block_assignment_review .comment-area .db > textarea').val();
 
-
-
             // Retrieve the selected choice of marker.
             var themarker = $('input[name=blockassignmentmarker]:checked').val();
             var selectedmarker = themarker + ' | ';
@@ -47,12 +45,8 @@ window.onload = function() {
             // Add the issue
             $('.block_assignment_review .comment-area .db > textarea').val(selectedmarker + selectedissues + text );
 
-
-
             $('.block_assignment_review .comment-area .fd > a').first().css('visibility', 'visible');
             $('#block_assignment_review_savecomment').css('visibility', 'hidden');
-
-
 
             $('.block_assignment_review .comment-area .fd > a')[0].click();
 
@@ -69,6 +63,4 @@ window.onload = function() {
         // Default to first radio button if nothing were ever selected.
         $("input[name=blockassignmentmarker]:first").prop('checked', true);
     }
-
-
 }
