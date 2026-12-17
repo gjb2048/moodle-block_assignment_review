@@ -122,5 +122,4 @@ class provider implements
             'block_assignment_review_comments'
         );
     }
-
 }
