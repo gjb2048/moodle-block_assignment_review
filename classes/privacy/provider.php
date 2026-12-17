@@ -42,7 +42,6 @@ use core_comment\privacy\provider as comments_provider;
 class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\plugin\provider {
-
     use \core_privacy\local\legacy_polyfill;
 
     /**
@@ -63,10 +62,10 @@ class provider implements
      * @return contextlist $contextlist The contextlist containing the list of contexts used in this plugin.
      */
     public static function get_contexts_for_userid($userid): contextlist {
-        $sql = "SELECT DISTINCT c.contextid
-                  FROM {comments} c
-                 WHERE c.userid = :userid
-                   AND c.component = :component";
+        $sql = "SELECT DISTINCT c.contextid " .
+                  "FROM {comments} c " .
+                  "WHERE c.userid = :userid " .
+                  "AND c.component = :component";
         $params = [
             'userid' => $userid,
             'component' => 'block_assignment_review',

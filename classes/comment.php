@@ -35,7 +35,6 @@ require_once($CFG->dirroot . '/comment/lib.php');
  * @author     Jerome Mouneyrac <jerome@mouneyrac.com>
  */
 class assignment_review_comment extends comment {
-
     /**
      * Returns true if the user can delete this comment
      * @param int $commentid

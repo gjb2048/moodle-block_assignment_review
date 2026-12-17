@@ -28,19 +28,18 @@ define('DEFAULT_NUMBER_OF_MARKERS', 4);
 /**
  * Serve the block files.
  *
- * @param $course
- * @param $cm
- * @param $context
- * @param $filearea
- * @param $args
- * @param $forcedownload
+ * @param stdClass $course
+ * @param stdClass $cm
+ * @param context $context
+ * @param string $filearea
+ * @param array $args
+ * @param bool $forcedownload
  * @param array $options
  * @return bool
  */
 function block_assignment_review_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-
     // Make sure the filearea starts with block_assignment_review.
-    if ( strpos($filearea, 'block_assignment_review') !== 0 ) {
+    if (strpos($filearea, 'block_assignment_review') !== 0) {
         return false;
     }
 
@@ -81,7 +80,7 @@ function block_assignment_review_pluginfile($course, $cm, $context, $filearea, $
  * @package  block_comments
  * @category comment
  *
- * @param stdClass $comment_param {
+ * @param stdClass $commentparam {
  *              context  => context the context object
  *              courseid => int course id
  *              cm       => stdClass course module object
@@ -119,7 +118,7 @@ function block_assignment_review_comment_permissions($args) {
  * @package  block_comments
  * @category comment
  *
- * @param stdClass $comment
+ * @param stdClass $comments
  * @param stdClass $args
  * @return boolean
  */
@@ -132,4 +131,3 @@ function block_assignment_review_comment_display($comments, $args) {
     }
     return $comments;
 }
-

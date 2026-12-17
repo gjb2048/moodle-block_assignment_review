@@ -53,7 +53,6 @@ require_once($CFG->dirroot . '/comment/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class privacy_test extends provider_testcase {
-
     /**
      * Convenience method for creating comments.
      *
@@ -185,7 +184,7 @@ final class privacy_test extends provider_testcase {
         $this->create_comment($c2ctx, 'Test2 course 2');
         $this->create_comment($cm1actx, 'Test2 cm 1a');
 
-        $getmessage = function($comment) {
+        $getmessage = function ($comment) {
             return strip_tags($comment->content);
         };
 
@@ -350,7 +349,7 @@ final class privacy_test extends provider_testcase {
      * @param array $expected List of expected contexts or IDs.
      */
     protected function assert_contextlist_equals($contextlist, array $expected) {
-        $expectedids = array_map(function($context) {
+        $expectedids = array_map(function ($context) {
             if (is_object($context)) {
                 return $context->id;
             }

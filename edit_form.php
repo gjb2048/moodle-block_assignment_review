@@ -32,9 +32,10 @@
  * @author     Jerome Mouneyrac <jerome@mouneyrac.com>
  */
 class block_assignment_review_edit_form extends block_edit_form {
-
     /**
      * Extends the configuration form for block_assignment_review.
+     *
+     * @param object $mform The form.
      */
     protected function specific_definition($mform) {
         global $CFG;
@@ -48,8 +49,12 @@ class block_assignment_review_edit_form extends block_edit_form {
             $mform->setDefault('config_title', $CFG->blockassignmentblockname);
         }
 
-        $mform->addElement('editor', 'config_description',
-            get_string('configdescription', 'block_assignment_review'), ['rows' => 4]);
+        $mform->addElement(
+            'editor',
+            'config_description',
+            get_string('configdescription', 'block_assignment_review'),
+            ['rows' => 4]
+        );
         $mform->setType('config_description', PARAM_RAW);
         if (!empty($CFG->blockassignmentblockdesc)) {
             $mform->setDefault('config_description', ['text' => $CFG->blockassignmentblockdesc, 'format' => FORMAT_HTML]);
@@ -61,15 +66,20 @@ class block_assignment_review_edit_form extends block_edit_form {
             $mform->setDefault('config_titleinassign', $CFG->blockassignmentblocknameinassign);
         }
 
-        $mform->addElement('editor', 'config_descriptioninassign',
-            get_string('configdescriptioninassign', 'block_assignment_review'), ['rows' => 4]);
+        $mform->addElement(
+            'editor',
+            'config_descriptioninassign',
+            get_string('configdescriptioninassign', 'block_assignment_review'),
+            ['rows' => 4]
+        );
         $mform->setType('config_descriptioninassign', PARAM_RAW);
         if (!empty($CFG->blockassignmentblockdescinassign)) {
-            $mform->setDefault('config_descriptioninassign',
-                ['text' => $CFG->blockassignmentblockdescinassign, 'format' => FORMAT_HTML]);
+            $mform->setDefault(
+                'config_descriptioninassign',
+                ['text' => $CFG->blockassignmentblockdescinassign, 'format' => FORMAT_HTML]
+            );
         }
 
         // Please keep in mind that all elements defined here must start with 'config_'.
-
     }
 }

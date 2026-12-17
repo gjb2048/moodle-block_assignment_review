@@ -37,14 +37,11 @@ require_once($CFG->dirroot . '/blocks/assignment_review/lib.php');
  * @author     Jerome Mouneyrac <jerome@mouneyrac.com>
  */
 class block_assignment_review extends block_base {
-
     /**
      * Initializes class member variables.
      */
     public function init() {
-
          $this->title = get_string('pluginname', 'block_assignment_review');
-
     }
 
     /**
@@ -55,9 +52,12 @@ class block_assignment_review extends block_base {
     public function get_content() {
         global $COURSE, $CFG, $args;
 
-        if (($this->page->pagetype == "mod-assign-grader") ||
+        if (
+            ($this->page->pagetype == "mod-assign-grader") ||
             ((!empty($args)) && (is_array($args)) &&
-             (!empty($args['callback'])) && ($args['callback'] == "gradingpanel"))) { // Args is for AJAX request.
+             (!empty($args['callback'])) && ($args['callback'] == "gradingpanel"))
+        ) {
+            // Args is for AJAX request.
             return ""; // Do not output such that the comments '#cmt-tmpl' will be on the page for commenting.
         }
 
@@ -133,11 +133,9 @@ class block_assignment_review extends block_base {
         }
         $this->content->text .= '<form id="block_assignment_review_markers" class="block_assignment_review_markers" action="">';
         for ($i = 0; $i < $markertotal; $i++) {
-
             $configname = 'blockassignmentmarkertext' . $i;
             $configshortname = 'blockassignmentmarkershortname' . $i;
             if (!empty($CFG->{$configname}) && !empty($CFG->{$configshortname})) {
-
                 /* $selected = '';
                    if (empty($selected) &&
                    ($usermarker === $CFG->{$configshortname} || $i === $markertotal - 1)) {
@@ -145,7 +143,7 @@ class block_assignment_review extends block_base {
                    } */
 
                 $this->content->text .=
-                    '<input type="radio" name="blockassignmentmarker" value="'.$CFG->{$configshortname}.'" > ' .
+                    '<input type="radio" name="blockassignmentmarker" value="' . $CFG->{$configshortname} . '" > ' .
                         $CFG->{$configname} . '</input><br/>';
             }
         }
@@ -162,7 +160,7 @@ class block_assignment_review extends block_base {
             ],
             'moodle'
         );
-        $args = new stdClass;
+        $args = new stdClass();
         $args->context = $this->page->context;
         $args->course = $COURSE;
         $args->area = 'block_assignment_review_comments';
@@ -189,7 +187,7 @@ class block_assignment_review extends block_base {
             $configshortname = 'blockassignmentissueshortname' . $i;
             if (!empty($CFG->{$configname})) {
                 $this->content->text .= '<input type="checkbox" name="blockassignmentissues" value="' .
-                    $CFG->{$configshortname}.'"> ' . $CFG->{$configname} . '</input><br/>';
+                    $CFG->{$configshortname} . '"> ' . $CFG->{$configname} . '</input><br/>';
             }
         }
         $this->content->text .= '</form>';
